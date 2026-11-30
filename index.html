@@ -550,6 +550,12 @@ body.splashing{overflow:hidden}
 .szit .n{font-family:var(--serif);font-size:1.05rem;margin-top:.8rem}.szit .m{font-size:.68rem;letter-spacing:.08em;color:var(--grey);margin-top:.25rem}
 .szfoot{text-align:center;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin-top:1.2rem}
 @media (max-width:700px){.szr{gap:.6rem}.szp{height:52px}.szstage{min-height:240px}}
+
+/* pop-up actions: right under the prices, and pinned to the bottom of the panel if it has to scroll */
+.box .pacts{justify-content:center;position:sticky;bottom:calc(-1 * clamp(1.6rem,3.4vw,2.8rem));z-index:3;background:#fff;margin:.8rem calc(-1 * clamp(1.6rem,3.4vw,2.8rem)) 0;padding:.75rem clamp(1.6rem,3.4vw,2.8rem);gap:.6rem 1.4rem;box-shadow:0 -10px 14px -12px rgba(0,0,0,.18)}
+.box .pacts .enq{flex:1 1 100%;white-space:nowrap;background:var(--red);color:#fff;border:0;padding:.95rem 1rem;text-align:center;font-size:.62rem;letter-spacing:.24em;transition:background .2s}
+.box .pacts .enq:hover{background:#5a170f}
+.box .pacts .pa{font-size:.6rem}
 </style>
 </head>
 <body>
@@ -895,8 +901,9 @@ body.splashing{overflow:hidden}
       <p class="dline" id="dline"></p><div class="mat" id="dmat"></div>
       <div class="shot" id="dshot"></div>
       <div class="fins" id="dfins"></div>
-      <div class="szc" id="dszc"></div>
       <div class="pacts"><button class="enq" id="denq">Enquire about this piece →</button><button class="pa" id="dsave" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.8 6.7 4.6c2.1-.1 3.6 1.1 4.3 2.4.7-1.3 2.2-2.5 4.3-2.4 3.3.2 5.2 3.6 4 6.7-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Add to my selection</span></button><button class="pa" id="dshare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span></button></div>
+      <div class="szc" id="dszc"></div>
+      
       <div class="nav"><button id="dprev">← Previous</button><span id="dpos"></span><button id="dnext">Next →</button></div>
     </div>
   </div>
@@ -974,7 +981,8 @@ const szIds=f=>P.map((_,j)=>j).filter(f);
 function szSibs(i){const p=P[i];if(p.cat==='cuffs')return szIds(j=>P[j].cat==='cuffs');if(p.cat==='rings')return szIds(j=>P[j].cat==='rings');return szIds(j=>P[j].fam===p.fam&&GRP(P[j].cat)==='earrings')}
 function szLab(q,i){const p=P[i];if(p.cat==='cuffs')return q.name.replace(' Ear Cuff','');const s=q.name.replace(q.fam,'').replace(/(Huggie )?Earrings|Ring|Huggie/g,'').trim();return s||(q.cat==='rings'?'Ring':'Classic')}
 const szMt=q=>q.cat==='rings'?q.size.replace(' Ring Fascia',' band'):szMM(q)+'mm';
-const szPick=(q,f)=>q.img[f]||q.img[q.shots[0]];
+// a piece with no photo in this finish borrows the same design's photo in that finish (e.g. XStyle Earrings in silver uses the XStyle Grande silver shot, drawn at its own smaller size), so a row never mixes finishes
+const szPick=(q,f)=>q.img[f]||(P.filter(o=>o!==q&&o.fam===q.fam&&GRP(o.cat)===GRP(q.cat)&&o.img[f]).sort((a,b)=>Math.abs(szMM(a)-szMM(q))-Math.abs(szMM(b)-szMM(q)))[0]||{img:{}}).img[f]||q.img[q.shots[0]];
 function szStrip(i,f){const s=szSibs(i).sort((a,b)=>szMM(P[a])-szMM(P[b]));if(s.length<2)return'';const mx=Math.max(...s.map(j=>szMM(P[j])));
  return `<div class="szh">Compare sizes · true to scale</div><div class="szr">`+s.map(j=>{const q=P[j];return `<button class="szi${j===i?' on':''}" data-j="${j}" type="button"><span class="szp"><img src="${szPick(q,f)}" alt="${q.name}" style="height:${Math.max(18,szMM(q)/mx*66)}px"></span><span class="szn">${szLab(q,i)}</span><span class="szm">${szMt(q)}</span></button>`}).join('')+'</div>'}
 $('#dszc').addEventListener('click',e=>{const b=e.target.closest('.szi');if(!b)return;const j=+b.dataset.j;if(j!==cur){cur=j;paint()}});
