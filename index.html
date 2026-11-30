@@ -165,7 +165,7 @@ a{color:inherit}
 .box .rt{padding:clamp(1.6rem,3.4vw,2.8rem);display:flex;flex-direction:column;overflow-y:auto}
 .box .ct{color:var(--red)}
 .box h3{font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.05;margin:.6rem 0 .2rem}
-.box .shot{flex:1;min-height:170px;display:flex;align-items:center;justify-content:center;margin:.6rem 0}
+.box .shot{flex:1 0 auto;min-height:170px;display:flex;align-items:center;justify-content:center;margin:.6rem 0;overflow:hidden}.box .fins{position:relative;z-index:2;background:#fff}
 .box .shot img{max-height:min(250px,28vh);max-width:100%;width:auto;object-fit:contain;transition:opacity .3s}.box .wt.nw{background:var(--red);color:#fff;padding:.35rem .6rem}
 .box .shot .wnote{font-size:.72rem;color:var(--grey);text-align:center}
 .fins{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
@@ -530,6 +530,26 @@ body.splashing{overflow:hidden}
 /* cards with a single photo in the chosen finish still move */
 .card:not(.canflip) .pic img{animation:brth 9s ease-in-out infinite alternate}@keyframes brth{to{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.card:not(.canflip) .pic img{animation:none}}
+
+/* size comparison: true-to-scale strip in the pop-up + Size Guide section */
+.box .shot img{max-height:min(200px,22vh)}
+.szc{margin:.9rem 0 .2rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.szh{font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin-bottom:.5rem}
+.szr{display:flex;gap:1.1rem;align-items:flex-end}
+.szi{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:0 0 .3rem;border-bottom:1px solid transparent;opacity:.62;transition:opacity .2s}
+.szi:hover{opacity:1}.szi.on{opacity:1;border-bottom-color:var(--red)}
+.szp{height:70px;display:flex;align-items:flex-end}.szp img{width:auto;max-width:120px;object-fit:contain}
+.szn{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase}.szm{font-size:.62rem;color:var(--grey)}
+.sizes{padding:clamp(3rem,6vw,5rem) 0;background:#fff}
+.sztools{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.sztools .chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.szstage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(1.2rem,3vw,2.8rem);flex-wrap:nowrap;overflow-x:auto;min-height:330px;padding:1rem 0}
+.szit{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.szit .szpic{display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line);padding:0 .6rem .5rem;min-width:110px}
+.szit img{width:auto;max-width:none;object-fit:contain}
+.szit .n{font-family:var(--serif);font-size:1.05rem;margin-top:.8rem}.szit .m{font-size:.68rem;letter-spacing:.08em;color:var(--grey);margin-top:.25rem}
+.szfoot{text-align:center;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#9a9a9a;margin-top:1.2rem}
+@media (max-width:700px){.szr{gap:.6rem}.szp{height:52px}.szstage{min-height:240px}}
 </style>
 </head>
 <body>
@@ -552,6 +572,7 @@ body.splashing{overflow:hidden}
   <nav>
     <a class="hm" href="#range">The range</a>
     <a class="hm" href="#prices">Price list</a>
+    <a class="hm navsz" href="#sizes">Size guide</a>
     <a class="hm" href="#case">Why XS</a>
     <a class="hm" href="#founder">The founder</a>
     <a class="hm" href="#invite">Partnerships</a>
@@ -605,6 +626,14 @@ body.splashing{overflow:hidden}
   </div>
 </section>
 
+<section class="sizes" id="sizes">
+  <div class="wrap">
+    <div class="rh"><h2>Every size, <em>true to scale.</em></h2><p>Pick a family to see every size at its real scale, side by side. Ear cuffs and rings have their own tabs.</p></div>
+    <div class="sztools"><div class="chips" id="sztabs"></div><div class="seg" id="szfins"><span class="lab">Finish</span></div></div>
+    <div class="szstage" id="szstage"></div>
+    <p class="szfoot">Shown true to scale · sizes are hoop length or cuff diameter</p>
+  </div>
+</section>
 <section class="att rv2">
   <img src="img/attitude-black.webp" alt="Model wearing the XS ear cuff, huggie and stacked rings in black rhodium" loading="lazy">
   <div class="in"><h2>A little attitude<br><em>goes a long way.</em></h2></div>
@@ -866,6 +895,7 @@ body.splashing{overflow:hidden}
       <p class="dline" id="dline"></p><div class="mat" id="dmat"></div>
       <div class="shot" id="dshot"></div>
       <div class="fins" id="dfins"></div>
+      <div class="szc" id="dszc"></div>
       <div class="pacts"><button class="enq" id="denq">Enquire about this piece →</button><button class="pa" id="dsave" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.2 3.4 4.8 6.7 4.6c2.1-.1 3.6 1.1 4.3 2.4.7-1.3 2.2-2.5 4.3-2.4 3.3.2 5.2 3.6 4 6.7-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span>Add to my selection</span></button><button class="pa" id="dshare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span></button></div>
       <div class="nav"><button id="dprev">← Previous</button><span id="dpos"></span><button id="dnext">Next →</button></div>
     </div>
@@ -937,6 +967,29 @@ function paintCard(i,quiet){
   pe.innerHTML=`${money(p[CUR][f])} <span style="color:#8a8a8a;font-size:.74rem">· ${FN[f]}</span>`;
   el.querySelectorAll('.dots button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
 }
+
+// ---- size comparison: pop-up strip + Size Guide section ----
+const szMM=p=>p.cat==='rings'?(p.name.includes('Grande')?17:16):Math.max(...(p.size.match(/[\d.]+/g)||[0]).map(Number));
+const szIds=f=>P.map((_,j)=>j).filter(f);
+function szSibs(i){const p=P[i];if(p.cat==='cuffs')return szIds(j=>P[j].cat==='cuffs');if(p.cat==='rings')return szIds(j=>P[j].cat==='rings');return szIds(j=>P[j].fam===p.fam&&GRP(P[j].cat)==='earrings')}
+function szLab(q,i){const p=P[i];if(p.cat==='cuffs')return q.name.replace(' Ear Cuff','');const s=q.name.replace(q.fam,'').replace(/(Huggie )?Earrings|Ring|Huggie/g,'').trim();return s||(q.cat==='rings'?'Ring':'Classic')}
+const szMt=q=>q.cat==='rings'?q.size.replace(' Ring Fascia',' band'):szMM(q)+'mm';
+const szPick=(q,f)=>q.img[f]||q.img[q.shots[0]];
+function szStrip(i,f){const s=szSibs(i).sort((a,b)=>szMM(P[a])-szMM(P[b]));if(s.length<2)return'';const mx=Math.max(...s.map(j=>szMM(P[j])));
+ return `<div class="szh">Compare sizes · true to scale</div><div class="szr">`+s.map(j=>{const q=P[j];return `<button class="szi${j===i?' on':''}" data-j="${j}" type="button"><span class="szp"><img src="${szPick(q,f)}" alt="${q.name}" style="height:${Math.max(18,szMM(q)/mx*66)}px"></span><span class="szn">${szLab(q,i)}</span><span class="szm">${szMt(q)}</span></button>`}).join('')+'</div>'}
+$('#dszc').addEventListener('click',e=>{const b=e.target.closest('.szi');if(!b)return;const j=+b.dataset.j;if(j!==cur){cur=j;paint()}});
+// option 2: size guide section
+let szTab='XSculpt',szFin='gold';
+const SZTABS=[...FAMS,'Ear Cuffs','Rings'];
+$('#sztabs').innerHTML=SZTABS.map(t=>`<button class="chip${t===szTab?' on':''}" data-t="${t}" type="button">${t}</button>`).join('');
+$('#szfins').insertAdjacentHTML('beforeend',FINS.map(f=>`<button class="fin${f===szFin?' on':''}" data-f="${f}" type="button"><span class="dot d-${f}"></span>${FN[f]}</button>`).join(''));
+function szPaint(){const g=szTab==='Ear Cuffs'?szIds(j=>P[j].cat==='cuffs'):szTab==='Rings'?szIds(j=>P[j].cat==='rings'):szIds(j=>P[j].fam===szTab&&GRP(P[j].cat)==='earrings');
+ const ord={huggies:0,earrings:0,cuffs:1,rings:2};g.sort((a,b)=>ord[P[a].cat]-ord[P[b].cat]||szMM(P[a])-szMM(P[b]));const mx=Math.max(...g.map(j=>szMM(P[j]))),AR={huggies:1.75,earrings:1.75,cuffs:1.25,rings:1.35},W=Math.min($('#szstage').clientWidth||1000,1100)-g.length*60,H=Math.min(250,W/g.reduce((s,j)=>s+AR[P[j].cat]*szMM(P[j])/mx,0));
+ $('#szstage').innerHTML=g.map(j=>{const q=P[j];return `<div class="szit" data-j="${j}"><div class="szpic"><img src="${szPick(q,szFin)}" alt="${q.name} in ${FN[szFin]}" style="height:${Math.max(28,szMM(q)/mx*H)}px"></div><div class="n">${q.name}</div><div class="m">${q.size} · ${money(q[CUR][szFin])}</div></div>`}).join('')}
+$('#sztabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;szTab=b.dataset.t;$('#sztabs').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));szPaint()});
+$('#szfins').addEventListener('click',e=>{const b=e.target.closest('.fin');if(!b)return;szFin=b.dataset.f;$('#szfins').querySelectorAll('.fin').forEach(c=>c.classList.toggle('on',c===b));szPaint()});
+$('#szstage').addEventListener('click',e=>{const it=e.target.closest('.szit');if(it)open(+it.dataset.j,szFin)});
+szPaint();
 paintAll();
 let hoverGrid=false;$('#grid').addEventListener('mouseenter',()=>hoverGrid=true);$('#grid').addEventListener('mouseleave',()=>hoverGrid=false);
 setInterval(()=>{if(document.hidden||hoverGrid||['#ov','#mov','#sov','#xov'].some(s=>$(s).classList.contains('open')))return;
@@ -969,7 +1022,7 @@ function paint(){const p=P[cur];
   if(srcOf(w)!==ms){if(w.getAttribute('src')){w.classList.add('ld');const nw=new Image();nw.onload=nw.onerror=()=>{w.src=ms;requestAnimationFrame(()=>w.classList.remove('ld'))};nw.src=ms}else w.src=ms}
   $('#dshot').innerHTML=!hasM?'':p.img[dfin]?`<img src="${p.img[dfin]}" alt="${p.name} in ${FN[dfin]}">`:`<p class="wnote">${FN[dfin]} is the finish worn in the photo.</p>`;
   $('#dfins').innerHTML=FINS.map(f=>`<button class="${f===dfin?'on':''}" data-f="${f}"><span class="fn"><span class="dot d-${f}"></span>${FNL[f]}</span><span class="fp">${money(p[CUR][f])}</span></button>`).join('');
-  $('#dpos').textContent=(cur+1)+' / '+P.length;
+  $('#dszc').innerHTML=szStrip(cur,dfin);$('#dpos').textContent=(cur+1)+' / '+P.length;
   const sv=inSel(cur,dfin);$('#dsave').classList.toggle('on',sv);$('#dsave span').textContent=sv?'In my selection':'Add to my selection';$('#dshare span').textContent='Share';
   [P[(cur+1)%P.length],P[(cur+P.length-1)%P.length]].forEach(q=>[...Object.values(q.img),q.model[dfin]].forEach(s=>{const im=new Image();im.src=s}));
 }
